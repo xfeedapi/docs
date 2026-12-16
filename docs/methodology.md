@@ -1,0 +1,50 @@
+# XFeedAPI methodology: routing, pagination, caching, and billing
+
+Originally published at <https://xfeedapi.com/about> · 中文版: <https://xfeedapi.com/zh/about> · Maintained by Kai
+
+This document explains how XFeedAPI executes public X (Twitter) read requests, maintains cursor consistency across multi-provider pools, prices credits, settles `x402` USDC calls, and compares public X API pricing benchmarks. The pages on `xfeedapi.com` are canonical; this copy is kept in sync for reference and citation.
+
+## Synchronous execution and adaptive routing
+
+- **Synchronous GET endpoints**: every `/twitter/*` and `/v1/*` route returns a complete JSON envelope in a single HTTP request. Asynchronous task polling (`/v1/tasks/:taskId`) is retired and returns `HTTP 410 Gone` at `0` credits.
+- **Multi-provider adaptive routing**: the gateway routes public read actions across multiple independent data pools using exponentially weighted moving average (EWMA) latency and error-rate tracking with automatic circuit breaking.
+- **Read-only scope**: XFeedAPI only exposes public read endpoints (profiles, timelines, search, replies, threads, quotes, lists, communities, trends, and Spaces). Protected accounts, direct messages, and write actions are out of scope.
+
+## Sticky cursor pinning (`xfc2.`) and pagination states
+
+Raw pagination cursors from one data source cannot be decoded by another. To keep multi-page scans reliable:
+
+1. XFeedAPI wraps returned cursors in an HMAC-SHA256 sticky envelope prefixed with `xfc2.` so follow-up requests with `cursor=next_cursor` route back to the originating pool.
+2. Every paginated response includes four normalized fields: `pagination_status` (`more` | `exhausted` | `stalled`), `has_more`, `has_next_page`, and `next_cursor`.
+3. When a route echoes the previous cursor or stalls, the gateway sets `pagination_status: "stalled"`, `has_more: false`, and excludes that response from cache (`X-Cache: BYPASS`).
+4. Batch tweet lookups (`/twitter/tweets`, up to 50 IDs) report withheld or deleted posts in an optional `unavailable[]` array with `entity: "tweet"` and `kind: "tombstone" | "unavailable"` instead of failing the batch.
+
+## Gateway caching and 50% hit discount
+
+| Endpoint family | Cache TTL | Credit discount on `X-Cache: HIT` |
+|---|---|---|
+| Tweet timelines, replies, thread context | 20s–30s | 50% off base credits (`floor(baseCredits * 0.5)`) |
+| Batch tweets, search, quotes | 30s | 50% off base credits |
+| Relationship lists, trends, Spaces | 300s | 50% off base credits |
+| User profiles & batch profiles | 600s | 50% off base credits |
+| Extended account provenance (`user_about`) | 900s | 50% off base credits |
+
+Pass `fresh=true` (or `fresh=1`) to bypass the cache for a live pull at standard base credit rates. Every response exposes `X-Cache` (`HIT` | `MISS` | `BYPASS`), `X-Cache-Age`, `X-Credits-Used`, `X-Credits-Remaining`, `X-Request-Id`, and `X-RateLimit-*` headers.
+
+## Credit math and Fair Empty `$0` protection
+
+- **Unit value**: `$1.00 = 100,000` non-expiring PAYG credits (`1 credit = $0.00001`).
+- **Base credit calculation**: `max(minimumCredits, itemCount * unitRate)` across 8 endpoint tiers (`1` to `20` credits per item; minimums `10` to `40` credits).
+- **Zero-cost errors**: `4xx`, `5xx`, `404`, `410`, and `429` responses always charge `0` credits.
+- **Fair Empty (`$0`)**: empty `HTTP 200` responses charge `0` credits when paid accounts stay within the first `100` empty calls/day or `<= 30%` of daily live calls (capped at `500` free empty calls/day; Free Trial includes `10` free empty calls/day). Excess empty polling beyond those thresholds bills `15` credits.
+- **Rate limits**: QPS and concurrency scale by lifetime purchased USD (`0.5 QPS / 2 concurrent` on Free Trial up to `25 QPS / 36 concurrent` on the `$500` Volume Pack), with standard `HTTP 429` + `Retry-After` headers.
+
+## Accountless `x402` Base USDC settlement
+
+Unauthenticated `GET` calls to `/twitter/*` or `/v1/*` return `HTTP 402` with a base64 `PAYMENT-REQUIRED` header specifying Base Mainnet USDC (`eip155:8453`) terms (`$0.0020/req` standard routes, `$0.0040/req` search routes). Retrying with a signed EIP-3009 authorization in `PAYMENT-SIGNATURE` (or `X-PAYMENT` v1) executes the query and settles on-chain **strictly after** a non-empty `HTTP 200` payload is ready, returning a `PAYMENT-RESPONSE` receipt. Errors, timeouts, and empty `200` results settle `$0`.
+
+## Benchmark methodology
+
+Pricing comparisons against `twitterapi.io`, X Official API v2, SocialData, and Apify X Scrapers use verified public pricing pages (`2026-12-07` and `2026-12-14` snapshots) and measure per-1K effective rates, empty `200` charges, `429` `Retry-After` header presence, cache discounts, and protocol support (REST, Streamable HTTP MCP, `x402`).
+
+Last reviewed on xfeedapi.com: 2026-12-16

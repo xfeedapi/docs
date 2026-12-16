@@ -1,0 +1,68 @@
+> **This is the official XFeedAPI docs and public resources repository.** The XFeedAPI product source is closed and is not published here.
+
+# XFeedAPI: public X (Twitter) data API, 1-line migration, x402 USDC and Hosted MCP
+
+[XFeedAPI](https://xfeedapi.com) is an independent public **X (Twitter) data API** and **Hosted Streamable HTTP MCP** server built for developers and AI agents. Swap only your `base_url` to `https://api.xfeedapi.com` for 1-line drop-in compatibility across 37 synchronous `/twitter/*` and `/v1/*` routes, pay with non-expiring PAYG credits (`$1 = 100,000 credits`), pay `$0` on 4xx/5xx/429 errors and Fair Empty responses, save `50%` on `X-Cache: HIT` reads, or call REST endpoints accountlessly via `x402` Base Mainnet USDC.
+
+## Features
+
+- **1-line `base_url` drop-in compatibility**: swap `api.twitterapi.io` to `https://api.xfeedapi.com` across 37 synchronous route keys and 24 read-only public X actions ([API docs](https://xfeedapi.com/docs)).
+- **Non-expiring PAYG credits**: `5,000` free trial credits (14 days, no credit card) and `$1 = 100,000 credits` packs (`$0.060`–`$0.080/1K` tweets, `$0.010/1K` batch profiles & followers, `$0.100/1K` single profiles) with `+20%` first top-up bonus up to `500,000` credits ([Pricing](https://xfeedapi.com/pricing)).
+- **Fair billing & gateway cache**: `$0` on all 4xx/5xx/429 errors, `$0` Fair Empty protection (up to 100 empty 200 calls/day or `<= 30%` daily live calls capped at 500/day on paid packs), and automatic `50%` discount on `X-Cache: HIT`.
+- **Hosted Streamable HTTP MCP**: `https://mcp.xfeedapi.com/mcp` with 8 read-only X tools and JSON-RPC batching up to 10 calls/POST for Meta Muse, Grok Bot, OpenClaw, Claude Code, Cursor, and Windsurf ([docs/mcp.md](docs/mcp.md)).
+- **Accountless `x402` Base USDC**: call REST routes without an API key via HTTP 402 and signed EIP-3009 USDC (`eip155:8453`, `$0.0020/req` standard, `$0.0040/req` search, `$0` settlement on errors or empty results).
+
+## Key pages
+
+| | |
+|---|---|
+| Homepage | <https://xfeedapi.com> · 中文: <https://xfeedapi.com/zh> |
+| API & MCP docs | <https://xfeedapi.com/docs> · [OpenAPI 3.1](https://xfeedapi.com/openapi.json) |
+| Pricing & Trial | <https://xfeedapi.com/pricing> |
+| X API cost calculator | <https://xfeedapi.com/tools/x-api-cost-calculator> |
+| Live API status | <https://xfeedapi.com/status> |
+| About & methodology | <https://xfeedapi.com/about> · [copy in this repo](docs/methodology.md) |
+| Brand & press kit | <https://xfeedapi.com/brand> |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+| llms.txt / llms-full.txt | <https://xfeedapi.com/llms.txt> · <https://xfeedapi.com/llms-full.txt> |
+| MCP discovery | <https://xfeedapi.com/.well-known/mcp.json> · <https://xfeedapi.com/.well-known/mcp/server-card.json> |
+
+## Docs in this repo
+
+- [Methodology](docs/methodology.md): adaptive routing, sticky `xfc2.` cursor pinning, cache discounts, Fair Empty $0 rules, and benchmark snapshots
+- [Data sources and attribution](docs/data-sources-and-attribution.md): public X entities covered, normalization guarantees, benchmark citations, and what XFeedAPI does not publish
+- [API usage examples](docs/api.md): authentication, curl snippets across endpoints, response headers, error codes, and `x402` flow
+- [MCP setup](docs/mcp.md): 8 built-in tools, JSON-RPC batching, and configs for Claude Code, Cursor, Claude Desktop, Windsurf, OpenClaw, Meta Muse, and Grok Bot
+
+## Articles
+
+Summaries of XFeedAPI guides, each linking to the full canonical article on [xfeedapi.com](https://xfeedapi.com/docs). By Kai.
+
+<!-- articles:start -->
+- [Meta Muse X (Twitter) Data API & MCP Setup](articles/meta-muse-x-api-mcp-setup.md) · 2026-12-14 · [original](https://xfeedapi.com/docs/meta-muse-x-api-mcp-setup)
+- [Grok Bot Bulk X (Twitter) Thread & Profile API](articles/grok-bot-bulk-x-thread-profile-extraction.md) · 2026-12-14 · [original](https://xfeedapi.com/docs/grok-bot-bulk-x-thread-profile-extraction)
+- [Best X (Twitter) Data APIs for AI Agents](articles/best-x-api-for-ai-agents-comparison.md) · 2026-12-14 · [original](https://xfeedapi.com/docs/best-x-api-for-ai-agents-comparison)
+- [Extract X Threads, Replies & Quotes API](articles/x-thread-and-replies-extraction.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/x-thread-and-replies-extraction)
+- [X API Pagination, Rate Limits & PAYG Cost](articles/x-api-rate-limits-pagination-and-payg-cost.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/x-api-rate-limits-pagination-and-payg-cost)
+- [AI Agent X Monitoring with Hosted MCP](articles/ai-agent-x-monitoring-with-mcp.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/ai-agent-x-monitoring-with-mcp)
+- [x402 Twitter / X API — Base USDC Pay-Per-Request](articles/x402.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/x402)
+- [Twitter User Profile & Followers API ($0.010/1K)](articles/user-profile-followers.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/user-profile-followers)
+- [Twitter Replies & Thread Context API](articles/tweet-replies.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/tweet-replies)
+- [Twitter / X Advanced Search API](articles/advanced-search.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/advanced-search)
+- [Twitter / X User Timeline & Tweets API](articles/user-timeline.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/user-timeline)
+- [Batch Twitter / X Tweet Lookup API by ID](articles/batch-tweets.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/batch-tweets)
+- [X (Twitter) MCP Server for AI Bots & Agents](articles/hosted-mcp.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/hosted-mcp)
+<!-- articles:end -->
+
+## 中文
+
+**XFeedAPI 是面向开发者与 AI Agent 的低成本 X (Twitter) 公开数据 API 与托管 MCP 服务。** 只需将请求域名替换为 `https://api.xfeedapi.com` 即可兼容 37 条同步 `/twitter/*` 与 `/v1/*` 路由，支持永不过期的按量计费积分（`$1 = 100,000 credits`）、报错与合规空结果 `$0` 计费、网关缓存命中自动半价，以及免注册的 `x402` Base USDC 按次结算。
+
+- 官网：<https://xfeedapi.com/zh>
+- API 与 MCP 文档：<https://xfeedapi.com/zh/docs>
+- 定价与免费试用：<https://xfeedapi.com/zh/pricing>
+- 成本计算器：<https://xfeedapi.com/zh/tools/x-api-cost-calculator>
+
+## License
+
+Text in this repository is licensed under [CC BY 4.0](LICENSE); please link back to the original page on xfeedapi.com. Code snippets may be copied freely. The XFeedAPI product and its source code are not covered by this license.
