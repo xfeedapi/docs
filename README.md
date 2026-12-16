@@ -2,6 +2,12 @@
 
 # XFeedAPI: public X (Twitter) data API, 1-line migration, x402 USDC and Hosted MCP
 
+[![Context7](https://img.shields.io/badge/Context7-Indexed-0ea5e9)](https://context7.com/xfeedapi/docs)
+[![Glama MCP](https://glama.ai/mcp/servers/xfeedapi/xfeedapi-mcp/badge)](https://glama.ai/mcp/servers/xfeedapi/xfeedapi-mcp)
+[![MCPVault](https://img.shields.io/badge/MCPVault-Verified-10b981)](https://mcpvault.io/servers/xfeedapi-mcp)
+[![DevHunt](https://img.shields.io/badge/DevHunt-Featured-f97316)](https://devhunt.org/tool/xfeedapi)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+
 [XFeedAPI](https://xfeedapi.com) is an independent public **X (Twitter) data API** and **Hosted Streamable HTTP MCP** server built for developers and AI agents. Swap only your `base_url` to `https://api.xfeedapi.com` for 1-line drop-in compatibility across 37 synchronous `/twitter/*` and `/v1/*` routes, pay with non-expiring PAYG credits (`$1 = 100,000 credits`), pay `$0` on 4xx/5xx/429 errors and Fair Empty responses, save `50%` on `X-Cache: HIT` reads, or call REST endpoints accountlessly via `x402` Base Mainnet USDC.
 
 ## Features
