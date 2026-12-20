@@ -10,20 +10,21 @@ Discovery documents:
 
 Discovery (`initialize`, `ping`, `tools/list`) is open. `tools/call` requires an XFeedAPI `xf_` API key via `X-API-Key` or `Authorization: Bearer`, sharing your non-expiring PAYG credit ledger (`$1 = 100,000 credits`), 50% `X-Cache: HIT` discounts, `$0` error billing, and Fair Empty `$0` protection.
 
-## 8 built-in read-only MCP tools
+## 9 built-in read-only MCP tools (free `get_account` + 8 X data tools)
 
 Every tool carries `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and accepts `fresh: true` to bypass cache:
 
 | Tool | Mapped endpoint | Uncached rate | Cache TTL |
 |---|---|---|---|
-| `get_user_profile` | `/twitter/user/info` | `10 cr/call` (`$0.100/1K`) | `600s` |
-| `get_user_tweets` | `/twitter/user/last_tweets` | `8 cr/tweet` (`$0.080/1K`) | `30s` |
-| `search_tweets` | `/twitter/tweet/advanced_search` | `20 cr/tweet` (`$0.200/1K`) | `30s` |
-| `get_tweets_by_ids` | `/twitter/tweets` (up to 50 IDs) | `6 cr/tweet` (`$0.060/1K`) | `30s` |
-| `get_tweet_replies` | `/twitter/tweet/replies` | `8 cr/tweet` (`$0.080/1K`) | `20s` |
-| `get_user_followers` | `/twitter/user/followers` (up to 100/page) | `1 cr/user` (`$0.010/1K`) | `300s` |
-| `get_trends` | `/twitter/trends` | `15 cr/call` (`$0.150/1K`) | `300s` |
-| `get_list_tweets` | `/twitter/list/tweets` | `8 cr/tweet` (`$0.080/1K`) | `20s` |
+| `get_account` | account metadata | `0 cr` (free) | — |
+| `get_user_profile` | `/twitter/user/info` | `18 cr/call` (`$0.180/1K`) | `600s` |
+| `get_user_tweets` | `/twitter/user/last_tweets` | `12 cr/tweet` (`$0.120/1K`) | `30s` |
+| `search_tweets` | `/twitter/tweet/advanced_search` | `25 cr/result` (`$0.250/1K`) | `30s` |
+| `get_tweets_by_ids` | `/twitter/tweets` (up to 50 IDs) | `10 cr/tweet` (`$0.100/1K`) | `30s` |
+| `get_tweet_replies` | `/twitter/tweet/replies` | `12 cr/tweet` (`$0.120/1K`) | `20s` |
+| `get_user_followers` | `/twitter/user/followers` (up to 100/page) | `3 cr/user` (`$0.030/1K`) | `300s` |
+| `get_trends` | `/twitter/trends` | `60 cr/call` (`$0.600/1K`) | `300s` |
+| `get_list_tweets` | `/twitter/list/tweets` | `12 cr/tweet` (`$0.120/1K`) | `20s` |
 
 ## Claude Code
 

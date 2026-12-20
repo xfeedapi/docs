@@ -28,21 +28,21 @@ Every gateway response returns live billing, cache, and rate-limit metadata:
 - `X-Request-Id`: UUID v4 trace identifier
 - `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`, and `Retry-After` (on `HTTP 429`)
 
-## User profile (`$0.100/1K` uncached, 600s cache)
+## User profile (`$0.180/1K` uncached, 600s cache)
 
 ```bash
 curl -sS "https://api.xfeedapi.com/twitter/user/info?userName=elonmusk" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```
 
-Batch up to 100 numeric user IDs at `1 cr/user` (`$0.010/1K` uncached, `$0.005/1K` cached):
+Batch up to 100 numeric user IDs at `3 cr/user` (`$0.030/1K` uncached, `$0.015/1K` cached):
 
 ```bash
 curl -sS "https://api.xfeedapi.com/twitter/user/batch_info_by_ids?userIds=44196397,783214" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```
 
-## User timeline (`$0.080/1K` tweets, 30s cache)
+## User timeline (`$0.120/1K` tweets, 30s cache)
 
 ```bash
 curl -sS "https://api.xfeedapi.com/twitter/user/last_tweets?userName=elonmusk&includeReplies=false" \
@@ -51,14 +51,14 @@ curl -sS "https://api.xfeedapi.com/twitter/user/last_tweets?userName=elonmusk&in
 
 Follow pagination using `next_cursor` while `pagination_status === "more"` and `has_more === true`. Stop cleanly on `"exhausted"`, or back off on `"stalled"`.
 
-## Advanced search (`$0.200/1K` tweets, 30s cache)
+## Advanced search (`$0.250/1K` tweets, 30s cache)
 
 ```bash
 curl -sS "https://api.xfeedapi.com/twitter/tweet/advanced_search?query=from%3Aopenai+lang%3Aen&queryType=Latest" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```
 
-## Batch tweet lookup by ID (`$0.060/1K` tweets, up to 50 IDs)
+## Batch tweet lookup by ID (`$0.100/1K` tweets, up to 50 IDs)
 
 ```bash
 curl -sS "https://api.xfeedapi.com/twitter/tweets?tweet_ids=1891234567890123456,1891234567890123457" \
@@ -67,7 +67,7 @@ curl -sS "https://api.xfeedapi.com/twitter/tweets?tweet_ids=1891234567890123456,
 
 Deleted or withheld IDs are listed in `unavailable[]` with `kind: "tombstone"` or `"unavailable"`.
 
-## Thread context & direct replies (`$0.080/1K` tweets, 20s cache)
+## Thread context & direct replies (`$0.120/1K` tweets, 20s cache)
 
 ```bash
 # Ancestors & surrounding conversation
@@ -82,11 +82,11 @@ curl -sS "https://api.xfeedapi.com/twitter/tweet/replies?tweetId=189123456789012
 ## Followers & trends
 
 ```bash
-# Up to 100 follower profiles per page ($0.010/1K)
+# Up to 100 follower profiles per page ($0.030/1K)
 curl -sS "https://api.xfeedapi.com/twitter/user/followers?userName=elonmusk&pageSize=100" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 
-# Trending topics: trending | news | sports | entertainment ($0.150/1K calls)
+# Trending topics: trending | news | sports | entertainment ($0.600/1K calls)
 curl -sS "https://api.xfeedapi.com/twitter/trends?tab=news" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```

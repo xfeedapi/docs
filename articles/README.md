@@ -10,7 +10,7 @@ Summaries of the developer guides published on [xfeedapi.com/docs](https://xfeed
 - [X API Pagination, Rate Limits & PAYG Cost](x-api-rate-limits-pagination-and-payg-cost.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/x-api-rate-limits-pagination-and-payg-cost)
 - [AI Agent X Monitoring with Hosted MCP](ai-agent-x-monitoring-with-mcp.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/ai-agent-x-monitoring-with-mcp)
 - [x402 Twitter / X API — Base USDC Pay-Per-Request](x402.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/x402)
-- [Twitter User Profile & Followers API ($0.010/1K)](user-profile-followers.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/user-profile-followers)
+- [Twitter User Profile & Followers API ($0.030/1K)](user-profile-followers.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/user-profile-followers)
 - [Twitter Replies & Thread Context API](tweet-replies.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/tweet-replies)
 - [Twitter / X Advanced Search API](advanced-search.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/advanced-search)
 - [Twitter / X User Timeline & Tweets API](user-timeline.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/user-timeline)

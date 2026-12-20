@@ -13,9 +13,9 @@
 ## Features
 
 - **1-line `base_url` drop-in compatibility**: swap `api.twitterapi.io` to `https://api.xfeedapi.com` across 37 synchronous route keys and 24 read-only public X actions ([API docs](https://xfeedapi.com/docs)).
-- **Non-expiring PAYG credits**: `5,000` free trial credits (14 days, no credit card) and `$1 = 100,000 credits` packs (`$0.060`–`$0.080/1K` tweets, `$0.010/1K` batch profiles & followers, `$0.100/1K` single profiles) with `+20%` first top-up bonus up to `500,000` credits ([Pricing](https://xfeedapi.com/pricing)).
-- **Fair billing & gateway cache**: `$0` on all 4xx/5xx/429 errors, `$0` Fair Empty protection (up to 100 empty 200 calls/day or `<= 30%` daily live calls capped at 500/day on paid packs), and automatic `50%` discount on `X-Cache: HIT`.
-- **Hosted Streamable HTTP MCP**: `https://mcp.xfeedapi.com/mcp` with 8 read-only X tools and JSON-RPC batching up to 10 calls/POST for Meta Muse, Grok Bot, OpenClaw, Claude Code, Cursor, and Windsurf ([docs/mcp.md](docs/mcp.md)).
+- **Non-expiring PAYG credits**: `5,000` free trial credits (14 days, no credit card, `0.2 QPS`, `5` search calls/day) and `$1 = 100,000 credits` packs (`$0.120/1K` timelines/replies, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers) with `+10%` first top-up bonus on `$25+` packs up to `250,000` credits and `+5%` crypto bonus ([Pricing](https://xfeedapi.com/pricing)).
+- **Fair billing & gateway cache**: `$0` on all 4xx/5xx/429 errors, `$0` Fair Empty protection (non-search: up to `30`/day or `<= 20%` daily live calls capped at `100`/day; search: first `20`/day on paid packs; trial: `5`/day), and automatic `50%` discount on `X-Cache: HIT`.
+- **Hosted Streamable HTTP MCP**: `https://mcp.xfeedapi.com/mcp` with 9 tools (free `get_account` + 8 read-only X tools) and JSON-RPC batching up to 10 calls/POST for Meta Muse, Grok Bot, OpenClaw, Claude Code, Cursor, and Windsurf ([docs/mcp.md](docs/mcp.md)).
 - **Accountless `x402` Base USDC**: call REST routes without an API key via HTTP 402 and signed EIP-3009 USDC (`eip155:8453`, `$0.0020/req` standard, `$0.0040/req` search, `$0` settlement on errors or empty results).
 
 ## Migrating from twitterapi.io (HTTP 410)
@@ -32,8 +32,8 @@ For **public read-only X data**, update your base URL and API key header:
 
 - **37 compatible `/twitter/*` routes** across 24 public read-only actions (tweets, profiles, timelines, replies, threads, quotes, retweeters, search, followers, lists, communities, trends, Spaces).
 - **Explicit read-only boundary:** Posting/writes, account login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope. Pair **Official X API v2** for write or DM actions.
-- **Billing:** Start with **5,000 free trial credits** (14 days, no card). Non-expiring PAYG packs (`$1 = 100,000 cr`, `+20%` first top-up bonus up to `500,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+2% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` standard / `$0.0040` search).
-- Full route matrix & interactive URL/cURL Migration Checker: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Side-by-Side Comparison](https://xfeedapi.com/vs/twitterapi-io) · [3-Min Video Walkthrough (YouTube)](https://www.youtube.com/watch?v=qMXXO72cj-8).
+- **Billing:** Start with **5,000 free trial credits** (14 days, no card, `0.2 QPS`, `5` search calls/day). Non-expiring PAYG packs (`$1 = 100,000 cr`, `4–20 QPS` paid, `+10%` first top-up bonus on `$25+` up to `250,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+5% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` standard / `$0.0040` search).
+- Migration & Comparison Hubs: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [kaitoeasyapi Apify Replacement](https://xfeedapi.com/docs/kaitoeasyapi-apify-alternative) · [n8n, Dify & MCP Guide](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [3-Min Video Walkthrough (YouTube)](https://www.youtube.com/watch?v=qMXXO72cj-8).
 
 ## Key pages
 
@@ -55,7 +55,7 @@ For **public read-only X data**, update your base URL and API key header:
 - [Methodology](docs/methodology.md): adaptive routing, sticky `xfc2.` cursor pinning, cache discounts, Fair Empty $0 rules, and benchmark snapshots
 - [Data sources and attribution](docs/data-sources-and-attribution.md): public X entities covered, normalization guarantees, benchmark citations, and what XFeedAPI does not publish
 - [API usage examples](docs/api.md): authentication, curl snippets across endpoints, response headers, error codes, and `x402` flow
-- [MCP setup](docs/mcp.md): 8 built-in tools, JSON-RPC batching, and configs for Claude Code, Cursor, Claude Desktop, Windsurf, OpenClaw, Meta Muse, and Grok Bot
+- [MCP setup](docs/mcp.md): 9 built-in tools (free `get_account` + 8 read-only X tools), JSON-RPC batching, and configs for Claude Code, Cursor, Claude Desktop, Windsurf, OpenClaw, Meta Muse, and Grok Bot
 
 ## Articles
 
@@ -69,7 +69,7 @@ Summaries of XFeedAPI guides, each linking to the full canonical article on [xfe
 - [X API Pagination, Rate Limits & PAYG Cost](articles/x-api-rate-limits-pagination-and-payg-cost.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/x-api-rate-limits-pagination-and-payg-cost)
 - [AI Agent X Monitoring with Hosted MCP](articles/ai-agent-x-monitoring-with-mcp.md) · 2026-12-13 · [original](https://xfeedapi.com/docs/ai-agent-x-monitoring-with-mcp)
 - [x402 Twitter / X API — Base USDC Pay-Per-Request](articles/x402.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/x402)
-- [Twitter User Profile & Followers API ($0.010/1K)](articles/user-profile-followers.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/user-profile-followers)
+- [Twitter User Profile & Followers API ($0.030/1K)](articles/user-profile-followers.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/user-profile-followers)
 - [Twitter Replies & Thread Context API](articles/tweet-replies.md) · 2026-12-09 · [original](https://xfeedapi.com/docs/tweet-replies)
 - [Twitter / X Advanced Search API](articles/advanced-search.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/advanced-search)
 - [Twitter / X User Timeline & Tweets API](articles/user-timeline.md) · 2026-12-08 · [original](https://xfeedapi.com/docs/user-timeline)

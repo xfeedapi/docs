@@ -34,10 +34,10 @@ Pass `fresh=true` (or `fresh=1`) to bypass the cache for a live pull at standard
 ## Credit math and Fair Empty `$0` protection
 
 - **Unit value**: `$1.00 = 100,000` non-expiring PAYG credits (`1 credit = $0.00001`).
-- **Base credit calculation**: `max(minimumCredits, itemCount * unitRate)` across 8 endpoint tiers (`1` to `20` credits per item; minimums `10` to `40` credits).
+- **Base credit calculation**: `max(minimumCredits, itemCount * unitRate)` across 8 endpoint tiers (`3` to `60` credits per item; minimums `20` to `100` credits).
 - **Zero-cost errors**: `4xx`, `5xx`, `404`, `410`, and `429` responses always charge `0` credits.
-- **Fair Empty (`$0`)**: empty `HTTP 200` responses charge `0` credits when paid accounts stay within the first `100` empty calls/day or `<= 30%` of daily live calls (capped at `500` free empty calls/day; Free Trial includes `10` free empty calls/day). Excess empty polling beyond those thresholds bills `15` credits.
-- **Rate limits**: QPS and concurrency scale by lifetime purchased USD (`0.5 QPS / 2 concurrent` on Free Trial up to `25 QPS / 36 concurrent` on the `$500` Volume Pack), with standard `HTTP 429` + `Retry-After` headers.
+- **Fair Empty (`$0`)**: empty `HTTP 200` responses charge `0` credits when paid accounts stay within the first `30` non-search empty calls/day or `<= 20%` of daily live calls (capped at `100`/day; search includes `20` free empty calls/day; Free Trial includes `5`/day). Excess non-search empty polling bills `25` credits (search excess `35` credits).
+- **Rate limits**: QPS and concurrency scale by lifetime purchased USD (`0.2 QPS / 1 concurrent` on Free Trial, `4–20 QPS / 6–24 concurrent` across paid packs, search `1 RPM` trial / `2–10 RPM` paid), with standard `HTTP 429` + `Retry-After` headers.
 
 ## Accountless `x402` Base USDC settlement
 
