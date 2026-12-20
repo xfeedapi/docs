@@ -33,7 +33,7 @@ For **public read-only X data**, update your base URL and API key header:
 - **37 compatible `/twitter/*` routes** across 24 public read-only actions (tweets, profiles, timelines, replies, threads, quotes, retweeters, search, followers, lists, communities, trends, Spaces).
 - **Explicit read-only boundary:** Posting/writes, account login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope. Pair **Official X API v2** for write or DM actions.
 - **Billing:** Start with **5,000 free trial credits** (14 days, no card). Non-expiring PAYG packs (`$1 = 100,000 cr`, `+20%` first top-up bonus up to `500,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+2% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` standard / `$0.0040` search).
-- Full route matrix & interactive URL/cURL Migration Checker: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Side-by-Side Comparison](https://xfeedapi.com/vs/twitterapi-io).
+- Full route matrix & interactive URL/cURL Migration Checker: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Side-by-Side Comparison](https://xfeedapi.com/vs/twitterapi-io) · [3-Min Video Walkthrough (YouTube)](https://www.youtube.com/watch?v=qMXXO72cj-8).
 
 ## Key pages
 
