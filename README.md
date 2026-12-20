@@ -18,6 +18,23 @@
 - **Hosted Streamable HTTP MCP**: `https://mcp.xfeedapi.com/mcp` with 8 read-only X tools and JSON-RPC batching up to 10 calls/POST for Meta Muse, Grok Bot, OpenClaw, Claude Code, Cursor, and Windsurf ([docs/mcp.md](docs/mcp.md)).
 - **Accountless `x402` Base USDC**: call REST routes without an API key via HTTP 402 and signed EIP-3009 USDC (`eip155:8453`, `$0.0020/req` standard, `$0.0040/req` search, `$0` settlement on errors or empty results).
 
+## Migrating from twitterapi.io (HTTP 410)
+
+Effective December 19, 2026, `api.twitterapi.io` permanently discontinued service and returns `HTTP 410 Gone` (`service_discontinued`) across all routes.
+
+For **public read-only X data**, update your base URL and API key header:
+
+| Setting | Retired Host | XFeedAPI |
+| --- | --- | --- |
+| Base URL | `https://api.twitterapi.io` | `https://api.xfeedapi.com` |
+| Auth Header | `X-API-Key: <old_key>` | `X-API-Key: xf_...` (or `Authorization: Bearer xf_...`) |
+| Hosted MCP | `https://mcp.twitterapi.io/mcp` | `https://mcp.xfeedapi.com/mcp` |
+
+- **37 compatible `/twitter/*` routes** across 24 public read-only actions (tweets, profiles, timelines, replies, threads, quotes, retweeters, search, followers, lists, communities, trends, Spaces).
+- **Explicit read-only boundary:** Posting/writes, account login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope. Pair **Official X API v2** for write or DM actions.
+- **Billing:** Start with **5,000 free trial credits** (14 days, no card). Non-expiring PAYG packs (`$1 = 100,000 cr`, `+20%` first top-up bonus up to `500,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+2% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` standard / `$0.0040` search).
+- Full route matrix & interactive URL/cURL Migration Checker: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Side-by-Side Comparison](https://xfeedapi.com/vs/twitterapi-io).
+
 ## Key pages
 
 | | |
