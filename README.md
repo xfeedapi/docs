@@ -16,7 +16,7 @@
 - **Non-expiring PAYG credits**: `5,000` free trial credits (14 days, no credit card, `0.2 QPS`, `5` search calls/day) and `$1 = 100,000 credits` packs (`$0.120/1K` timelines/replies, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers) with `+10%` first top-up bonus on `$25+` packs up to `250,000` credits and `+5%` crypto bonus ([Pricing](https://xfeedapi.com/pricing)).
 - **Fair billing & gateway cache**: `$0` on all 4xx/5xx/429 errors, `$0` Fair Empty protection (non-search: up to `30`/day or `<= 20%` daily live calls capped at `100`/day; search: first `20`/day on paid packs; trial: `5`/day), and automatic `50%` discount on `X-Cache: HIT`.
 - **Hosted Streamable HTTP MCP**: `https://mcp.xfeedapi.com/mcp` with 9 tools (free `get_account` + 8 read-only X tools) and JSON-RPC batching up to 10 calls/POST for Meta Muse, Grok Bot, OpenClaw, Claude Code, Cursor, and Windsurf ([docs/mcp.md](docs/mcp.md)).
-- **Accountless `x402` Base USDC**: call REST routes without an API key via HTTP 402 and signed EIP-3009 USDC (`eip155:8453`, `$0.0020/req` standard, `$0.0040/req` search, `$0` settlement on errors or empty results).
+- **Accountless `x402` Base USDC**: call REST routes without an API key via HTTP 402 and signed EIP-3009 USDC (`eip155:8453`, `$0.0020/req` single lookup & metadata, `$0.0060/req` feed/list/batch, `$0.0080/req` search, `$0` settlement on errors or empty results).
 
 ## Migrating from twitterapi.io (HTTP 410)
 
@@ -32,7 +32,7 @@ For **public read-only X data**, update your base URL and API key header:
 
 - **37 compatible `/twitter/*` routes** across 24 public read-only actions (tweets, profiles, timelines, replies, threads, quotes, retweeters, search, followers, lists, communities, trends, Spaces).
 - **Explicit read-only boundary:** Posting/writes, account login/cookie sessions, DMs, `/oapi/my/info`, `/twitter/article`, and WebSocket/Webhook streams fall outside XFeedAPI scope. Pair **Official X API v2** for write or DM actions.
-- **Billing:** Start with **5,000 free trial credits** (14 days, no card, `0.2 QPS`, `5` search calls/day). Non-expiring PAYG packs (`$1 = 100,000 cr`, `4–20 QPS` paid, `+10%` first top-up bonus on `$25+` up to `250,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+5% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` standard / `$0.0040` search).
+- **Billing:** Start with **5,000 free trial credits** (14 days, no card, `0.2 QPS`, `5` search calls/day). Non-expiring PAYG packs (`$1 = 100,000 cr`, `4–20 QPS` paid, `+10%` first top-up bonus on `$25+` up to `250,000 cr`) accept **Whop (Card & Apple Pay)**, **direct Alipay (CNY)**, and **NOWPayments Crypto (+5% bonus)**, plus accountless **x402 Base Mainnet USDC** (`$0.0020` lookup / `$0.0060` feed & batch / `$0.0080` search).
 - Migration & Comparison Hubs: [Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [kaitoeasyapi Apify Replacement](https://xfeedapi.com/docs/kaitoeasyapi-apify-alternative) · [n8n, Dify & MCP Guide](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [3-Min Video Walkthrough (YouTube)](https://www.youtube.com/watch?v=qMXXO72cj-8).
 
 ## Key pages

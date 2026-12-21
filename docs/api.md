@@ -96,7 +96,7 @@ curl -sS "https://api.xfeedapi.com/twitter/trends?tab=news" \
 Omit the API key on any synchronous `/twitter/*` or `/v1/*` `GET` route to receive `HTTP 402` + `PAYMENT-REQUIRED`:
 
 ```bash
-# 1. Challenge ($0.0020/req standard · $0.0040/req search)
+# 1. Challenge ($0.0020/req lookup · $0.0060/req feed/batch · $0.0080/req search)
 curl -i "https://api.xfeedapi.com/twitter/user/info?userName=elonmusk"
 
 # 2. Retry with signed EIP-3009 USDC payload (errors & empty results settle $0)

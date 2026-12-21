@@ -29,7 +29,7 @@ Raw pagination cursors from one data source cannot be decoded by another. To kee
 | User profiles & batch profiles | 600s | 50% off base credits |
 | Extended account provenance (`user_about`) | 900s | 50% off base credits |
 
-Pass `fresh=true` (or `fresh=1`) to bypass the cache for a live pull at standard base credit rates. Every response exposes `X-Cache` (`HIT` | `MISS` | `BYPASS`), `X-Cache-Age`, `X-Credits-Used`, `X-Credits-Remaining`, `X-Request-Id`, and `X-RateLimit-*` headers.
+Empty `HTTP 200` responses are capped at a `15s` cache TTL. Pass `fresh=true` (or `fresh=1`) to bypass the cache for a live pull at standard base credit rates (no surcharge). Every response exposes `X-Cache` (`HIT` | `MISS` | `BYPASS`), `X-Cache-Age`, `X-Credits-Used`, `X-Credits-Remaining`, `X-Request-Id`, and `X-RateLimit-*` headers.
 
 ## Credit math and Fair Empty `$0` protection
 
@@ -41,7 +41,7 @@ Pass `fresh=true` (or `fresh=1`) to bypass the cache for a live pull at standard
 
 ## Accountless `x402` Base USDC settlement
 
-Unauthenticated `GET` calls to `/twitter/*` or `/v1/*` return `HTTP 402` with a base64 `PAYMENT-REQUIRED` header specifying Base Mainnet USDC (`eip155:8453`) terms (`$0.0020/req` standard routes, `$0.0040/req` search routes). Retrying with a signed EIP-3009 authorization in `PAYMENT-SIGNATURE` (or `X-PAYMENT` v1) executes the query and settles on-chain **strictly after** a non-empty `HTTP 200` payload is ready, returning a `PAYMENT-RESPONSE` receipt. Errors, timeouts, and empty `200` results settle `$0`.
+Unauthenticated `GET` calls to `/twitter/*` or `/v1/*` return `HTTP 402` with a base64 `PAYMENT-REQUIRED` header specifying Base Mainnet USDC (`eip155:8453`) terms (`$0.0020/req` single lookup & metadata, `$0.0060/req` feed/list/batch, `$0.0080/req` search). Retrying with a signed EIP-3009 authorization in `PAYMENT-SIGNATURE` (or `X-PAYMENT` v1) executes the query and settles on-chain **strictly after** a non-empty `HTTP 200` payload is ready, returning a `PAYMENT-RESPONSE` receipt. Errors, timeouts, and empty `200` results settle `$0`.
 
 ## Benchmark methodology
 
