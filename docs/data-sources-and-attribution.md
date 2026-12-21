@@ -18,7 +18,7 @@ All 37 route keys accept both `/twitter/*` (drop-in compatible) and `/v1/*` path
 
 Verified pricing snapshots published in [llms.txt](https://xfeedapi.com/llms.txt) and comparison pages cite:
 
-- **twitterapi.io**: <https://twitterapi.io/pricing> (`$0.150/1K` tweets, `$0.180/1K` single profiles, `$0.010/1K` followers, `$0.00015/call` empty 200).
+- **twitterapi.io**: <https://twitterapi.io/pricing> (`$0.150/1K` tweets, `$0.180/1K` single profiles, `$0.010/1K` followers, `$0.00015/call` empty 200; archived pre-shutdown, permanently discontinued 2026-12-19).
 - **X Official API v2**: <https://docs.x.com/x-api/getting-started/pricing> (`$5.000/1K` posts, `$10.000/1K` users, `$200/mo` Basic tier, `3M/mo` cap).
 - **Apify X Scrapers**: public Apify Store X scraper listings (`$0.10–$0.40/1K` tweets plus compute units, async actor runs).
 
@@ -29,4 +29,4 @@ Verified pricing snapshots published in [llms.txt](https://xfeedapi.com/llms.txt
 
 ## What XFeedAPI does not publish
 
-XFeedAPI is read-only over public X entities. It does not access private or protected accounts, direct messages, authenticated user timelines requiring personal cookies, or write/posting actions, and it does not emit synthetic engagement counts when upstream records are unavailable (missing items are surfaced via `unavailable[]`).
+XFeedAPI is read-only over public X entities. It does not access private or protected accounts, direct messages, authenticated user timelines requiring personal cookies, or write/posting actions, and it does not emit synthetic engagement counts when source records are unavailable (missing items are surfaced via `unavailable[]`).

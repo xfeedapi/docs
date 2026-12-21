@@ -17,7 +17,7 @@ Raw pagination cursors from one data source cannot be decoded by another. To kee
 1. XFeedAPI wraps returned cursors in an HMAC-SHA256 sticky envelope prefixed with `xfc2.` so follow-up requests with `cursor=next_cursor` route back to the originating pool.
 2. Every paginated response includes four normalized fields: `pagination_status` (`more` | `exhausted` | `stalled`), `has_more`, `has_next_page`, and `next_cursor`.
 3. When a route echoes the previous cursor or stalls, the gateway sets `pagination_status: "stalled"`, `has_more: false`, and excludes that response from cache (`X-Cache: BYPASS`).
-4. Batch tweet lookups (`/twitter/tweets`, up to 50 IDs) report withheld or deleted posts in an optional `unavailable[]` array with `entity: "tweet"` and `kind: "tombstone" | "unavailable"` instead of failing the batch.
+4. Batch tweet lookups (`/twitter/tweets`, up to 50 IDs) report withheld or deleted posts in an optional `unavailable[]` array with `entity: "tweet"` and `kind: "tombstone" | "unavailable"` without failing the batch.
 
 ## Gateway caching and 50% hit discount
 
@@ -37,7 +37,7 @@ Empty `HTTP 200` responses are capped at a `15s` cache TTL. Pass `fresh=true` (o
 - **Base credit calculation**: `max(minimumCredits, itemCount * unitRate)` across 8 endpoint tiers (`3` to `60` credits per item; minimums `20` to `100` credits).
 - **Zero-cost errors**: `4xx`, `5xx`, `404`, `410`, and `429` responses always charge `0` credits.
 - **Fair Empty (`$0`)**: empty `HTTP 200` responses charge `0` credits when paid accounts stay within the first `30` non-search empty calls/day or `<= 20%` of daily live calls (capped at `100`/day; search includes `20` free empty calls/day; Free Trial includes `5`/day). Excess non-search empty polling bills `25` credits (search excess `35` credits).
-- **Rate limits**: QPS and concurrency scale by lifetime purchased USD (`0.2 QPS / 1 concurrent` on Free Trial, `4–20 QPS / 6–24 concurrent` across paid packs, search `1 RPM` trial / `2–10 RPM` paid), with standard `HTTP 429` + `Retry-After` headers.
+- **Rate limits**: QPS and concurrency scale by lifetime purchased USD (`0.2 QPS / 1 concurrent` on Free Trial, `4–20 QPS / 6–20 concurrent` across paid packs, search `1 RPM` trial / `2–10 RPM` paid), with standard `HTTP 429` + `Retry-After` headers.
 
 ## Accountless `x402` Base USDC settlement
 
@@ -47,4 +47,4 @@ Unauthenticated `GET` calls to `/twitter/*` or `/v1/*` return `HTTP 402` with a 
 
 Pricing comparisons against `twitterapi.io`, X Official API v2, SocialData, and Apify X Scrapers use verified public pricing pages (`2026-12-07` and `2026-12-14` snapshots) and measure per-1K effective rates, empty `200` charges, `429` `Retry-After` header presence, cache discounts, and protocol support (REST, Streamable HTTP MCP, `x402`).
 
-Last reviewed on xfeedapi.com: 2026-12-16
+Last reviewed on xfeedapi.com: 2026-12-21

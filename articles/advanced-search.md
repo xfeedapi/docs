@@ -8,14 +8,14 @@ Collecting keyword-filtered posts from X usually breaks in one of two ways: scri
 
 The endpoint accepts a required `query` string (or alias `q`) alongside optional `queryType` (`Latest` or `Top`, defaulting to `Latest`; alias `product`), `sinceTime` and `untilTime` Unix-second bounds, `pageSize` from `1` to `100` (alias `count`), `cursor`, and `fresh`. Existing clients migrating from `api.twitterapi.io` swap only the base host to `https://api.xfeedapi.com` and pass an `xf_` key in `X-API-Key` or `Authorization: Bearer`. Responses return normalized tweet objects in `tweets[]`, including nested `author` metadata and engagement counters (`likeCount`, `replyCount`, `retweetCount`, `quoteCount`, `bookmarkCount`, `viewCount`), paired with `pagination_status`, `has_more`, and `next_cursor`.
 
-On the billing side, non-empty search responses charge `20` credits per tweet (`$0.200/1K` uncached) with a `40`-credit minimum and a `30`-second gateway cache lifetime. Repeat queries hitting `X-Cache: HIT` pay half the base credits (`$0.100/1K`), `4xx`/`5xx`/`429` errors cost `0` credits, and empty `HTTP 200` pages remain free under daily Fair Empty rules (`10` free empty calls/day on Free Trial; `100`/day or `<= 30%` up to `500`/day on paid packs).
+On the billing side, non-empty search responses charge `25` credits per tweet (`$0.250/1K` uncached) with a `100`-credit minimum and a `30`-second gateway cache lifetime (empty `HTTP 200` responses are capped at `15s`). Repeat queries hitting `X-Cache: HIT` pay half the base credits (`$0.125/1K`), passing `fresh=true` bills at the standard uncached rate with no surcharge, `4xx`/`5xx`/`429` errors cost `0` credits, and empty `HTTP 200` pages remain free under daily Fair Empty rules (`5` free empty calls/day and `5` search calls/day on Free Trial; first `20` empty search calls/day free on paid packs, then `35` credits/call). Uncached search requests share a per-account RPM limit (`1` RPM trial, `2–10` RPM paid).
 
 ## Key points and data
 
 - Endpoint: `GET https://api.xfeedapi.com/twitter/tweet/advanced_search` (also `/v1/tweet/advanced_search`).
-- Rate: `20` credits per tweet (`$0.200/1K` uncached, `$0.100/1K` on `X-Cache: HIT`), `40`-credit minimum for non-empty calls, `30s` cache TTL.
+- Rate: `25` credits per tweet (`$0.250/1K` uncached, `$0.125/1K` on `X-Cache: HIT`), `100`-credit minimum for non-empty calls, `30s` cache TTL (`15s` cap on empty `200`s; `fresh=true` has no surcharge).
 - Parameters: `query` (required, alias `q`), `queryType` (`Latest` | `Top`, alias `product`), `sinceTime` / `untilTime`, `pageSize` (`1`–`100`, alias `count`), `cursor`, `fresh`.
-- Billing guards: `$0` on `4xx`/`5xx`/`429` errors and Fair Empty `$0` daily protection; exact cost printed in `X-Credits-Used`.
+- Billing & limits: `$0` on `4xx`/`5xx`/`429` errors, Fair Empty `$0` daily protection (paid search: first `20`/day free, then `35` cr/call; trial: `5`/day), shared search RPM (`1` RPM trial, `2–10` RPM paid), exact cost printed in `X-Credits-Used`.
 
 ## Read the full article
 

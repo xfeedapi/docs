@@ -3,6 +3,11 @@
 User-facing changes to [xfeedapi.com](https://xfeedapi.com) and `api.xfeedapi.com`. Dates are release dates (UTC+8). Infrastructure, admin, and internal changes are left out.
 
 <!-- changelog:start -->
+## 2026-12-21
+- Updated live PAYG pricing (`$0.120/1K` timelines/replies, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers), pack bonuses (`+2%`–`+12%`, `+10%` first top-up on `$25+` capped at `250,000` credits, `+5%` crypto), QPS/concurrency tiers (`0.2 QPS / 1 concurrent` Trial, `4–20 QPS / 6–20 concurrent` paid), shared per-account search RPM limits (`1`–`10 RPM`), and Fair Empty `$0` thresholds (`20`/day search, `30`/day or `<= 20%` cap `100`/day non-search, `5`/day trial).
+- Upgraded `x402` Base Mainnet USDC to 3-tier per-request pricing (`$0.0020` lookup, `$0.0060` feed/batch, `$0.0080` search; `$0` on errors or empty `200`).
+- Documented `15s` empty-result cache cap and zero-surcharge `fresh=true` bypass, alongside `twitterapi.io` HTTP 410 migration playbooks and updated OG cards.
+
 ## 2026-12-16
 - Published canonical X API routes alongside live `x402` Base Mainnet USDC payment requirements (`$0.0020` standard, `$0.0040` search, `$0` on errors and empty results).
 - Added an offline Node.js pagination replay example (`exhausted`, `stalled`, `more`) to the pagination and rate-limits guide.
