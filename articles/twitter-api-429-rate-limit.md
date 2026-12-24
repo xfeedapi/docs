@@ -6,16 +6,16 @@ Originally published at <https://xfeedapi.com/docs/twitter-api-429-rate-limit> o
 
 `HTTP 429 Too Many Requests` errors stall scrapers, alerts, and AI agents when callers ignore per-tier throughput ceilings or mix uncached search calls with general timeline polling. This guide explains XFeedAPI's two independent rate-limit pools, response headers, and safe retry rules.
 
-General read-only endpoints (timelines, profiles, batch IDs, followers, lists, trends) run on a spend-based QPS ladder: Free Trial `0.2 QPS` (`1` concurrent), Starter `$10` `4 QPS` (`6` concurrent), Builder `$25` `6 QPS` (`8` concurrent), Growth `$50` `10 QPS` (`12` concurrent), Scale `$100` `15 QPS` (`16` concurrent), and Volume `$250` `20 QPS` (`20` concurrent). Uncached search endpoints (`advanced_search`, `quotes`, `mentions`, `user/search`) share a separate account-wide search bucket: Trial `1 RPM` (`5` calls/day), Starter `4 RPM`, Builder `8 RPM`, Growth `12 RPM`, Scale `20 RPM`, and Volume `30 RPM` (`1–2` concurrent).
+General read-only endpoints (timelines, profiles, batch IDs, followers, lists, trends) run on a spend-based QPS ladder: Free Trial `0.2 QPS` (`1` concurrent), Starter `$10` `4 QPS` (`6` concurrent), Builder `$25` `6 QPS` (`8` concurrent), Growth `$50` `10 QPS` (`12` concurrent), Scale `$100` `15 QPS` (`16` concurrent), and Volume `$250` `20 QPS` (`20` concurrent). Uncached search endpoints (`advanced_search`, `quotes`, `mentions`, `user/search`) share a separate account-wide search bucket: Trial `1 RPM / 1 conc / burst 1` (`5` calls/day including cached hits), Starter `6 RPM / 1 conc / burst 1`, Builder `12 RPM / 1 conc / burst 1`, Growth `18 RPM / 2 conc / burst 2`, Scale `30 RPM / 2 conc / burst 2`, and Volume `45 RPM / 2 conc / burst 2`.
 
-Every `429` response deducts `0 credits` and returns `Retry-After`, `X-RateLimit-*`, `X-Search-RateLimit-Limit`, and `X-Search-Concurrency`. Retry `rate_limit_exceeded` strictly after waiting `Retry-After` seconds; stop retrying immediately on `trial_search_quota_exceeded` (resets at UTC midnight). Keeping `fresh=false` lets cache hits serve from the general pool without spending uncached search quota.
+Every `429` response deducts `0 credits` and returns `Retry-After`. Account and search rate-limit `429`s include `X-RateLimit-*` headers; admitted searches and bucket-enforced search `429`s include `X-Search-RateLimit-Limit` (requests/second) and `X-Search-Concurrency`, while early Trial daily-quota `429`s return `Retry-After` without bucket headers. Retry `rate_limit_exceeded` strictly after waiting `Retry-After` seconds; stop retrying immediately on `trial_search_quota_exceeded` (resets at UTC midnight). Keeping `fresh=false` lets L1 and L2 cache hits serve from the general pool without spending search RPM.
 
 ## Key points and data
 
 - General pool: Trial `0.2 QPS`, paid cumulative spend tiers `4 / 6 / 10 / 15 / 20 QPS` (up to `20` concurrent).
-- Uncached search pool: Trial `1 RPM` (`5`/day), paid tiers `4 / 8 / 12 / 20 / 30 RPM` (`1–2` concurrent).
-- Every `HTTP 429` costs `0 credits` and emits `Retry-After`, `X-Search-RateLimit-Limit`, and `X-Search-Concurrency`.
-- Keep `fresh=false` so `X-Cache: HIT` reads skip uncached search limits and cut credit cost by `50%`.
+- Uncached search pool: Trial `1 RPM / 1 conc / burst 1` (`5`/day including cached hits), paid tiers `6 / 12 / 18 / 30 / 45 RPM` (`1/1/2/2/2` concurrent & burst).
+- Every `HTTP 429` costs `0 credits` and emits `Retry-After`; bucket-enforced search `429`s also emit `X-RateLimit-*`, `X-Search-RateLimit-Limit`, and `X-Search-Concurrency`.
+- Keep `fresh=false` so L1 and L2 `X-Cache: HIT` reads skip search RPM and cut credit cost by `50%`.
 
 ## Read the full article
 

@@ -14,7 +14,7 @@ A worked extraction of a `192`-tweet thread (`12` thread-context tweets = `144` 
 
 - Worked example: `192` hydrated tweets (`12` thread context + `180` replies) + `50` batch profiles = `2,454` credits (`$0.0245` uncached, `$0.0123` cached).
 - Bulk profile enrichment: `GET /twitter/user/batch_info_by_ids` hydrates up to `100` user IDs at `3` credits/user (`$0.030/1K`).
-- Throughput: `4` QPS (`$10` Starter) up to `20 QPS / 20 concurrent` (`$500` Volume) with standard `429 Retry-After` headers.
+- Throughput: `4` QPS (`$10` Starter) up to `20 QPS / 20 concurrent` (`$250` Volume) with standard `429 Retry-After` headers.
 - MCP batching: `https://mcp.xfeedapi.com/mcp` accepts up to `10` read-only JSON-RPC tool calls per POST.
 
 ## Read the full article

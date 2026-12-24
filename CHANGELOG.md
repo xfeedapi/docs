@@ -3,6 +3,10 @@
 User-facing changes to [xfeedapi.com](https://xfeedapi.com) and `api.xfeedapi.com`. Dates are release dates (UTC+8). Infrastructure, admin, and internal changes are left out.
 
 <!-- changelog:start -->
+## 2026-12-25
+- Raised paid search RPM limits by `+50%` across all paid tiers at unchanged pricing: Trial `1 RPM / 1 conc / burst 1` (`5` calls/day including cached hits), Starter `$10+` `6 / 1 / 1`, Builder `$25+` `12 / 1 / 1`, Growth `$50+` `18 / 2 / 2`, Scale `$100+` `30 / 2 / 2`, and Volume `$250+` (`30M` credits, `+20%` bonus) `45 / 2 / 2` (~38.9M tweets/mo).
+- Bypassed the search bucket entirely on L1 and cross-replica L2 cache hits, switched singleflight searches to synchronous leader-only admission with fetch-scoped concurrency leases, and kept `x402` global search paced at `Scale` (`30 RPM / 2 conc / burst 1`).
+
 ## 2026-12-21
 - Updated live PAYG pricing (`$0.120/1K` timelines/replies, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers), pack bonuses (`+2%`–`+12%`, `+10%` first top-up on `$25+` capped at `250,000` credits, `+5%` crypto), QPS/concurrency tiers (`0.2 QPS / 1 concurrent` Trial, `4–20 QPS / 6–20 concurrent` paid), shared per-account search RPM limits (`1`–`10 RPM`), and Fair Empty `$0` thresholds (`20`/day search, `30`/day or `<= 20%` cap `100`/day non-search, `5`/day trial).
 - Upgraded `x402` Base Mainnet USDC to 3-tier per-request pricing (`$0.0020` lookup, `$0.0060` feed/batch, `$0.0080` search; `$0` on errors or empty `200`).
