@@ -8,7 +8,7 @@ This document explains how XFeedAPI executes public X (Twitter) read requests, m
 
 - **Synchronous GET endpoints**: every `/twitter/*` and `/v1/*` route returns a complete JSON envelope in a single HTTP request. Asynchronous task polling (`/v1/tasks/:taskId`) is retired and returns `HTTP 410 Gone` at `0` credits.
 - **Multi-provider adaptive routing**: the gateway routes public read actions across multiple independent data pools using exponentially weighted moving average (EWMA) latency and error-rate tracking with automatic circuit breaking.
-- **Read-only scope**: XFeedAPI only exposes public read endpoints (profiles, timelines, search, replies, threads, quotes, lists, communities, trends, and Spaces). Protected accounts, direct messages, and write actions are out of scope.
+- **Current release & roadmap**: V1 exposes 37 public read endpoints (profiles, timelines, search, replies, threads, quotes, lists, communities, trends, and Spaces) plus Hosted MCP. Managed real-time Author & Keyword Webhooks and SSE/WebSocket streams are in active V2 development (cached REST polling is live today), and additional capabilities evolve on the roadmap.
 
 ## Sticky cursor pinning (`xfc2.`) and pagination states
 

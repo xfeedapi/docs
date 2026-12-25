@@ -8,14 +8,14 @@ This reference consolidates every verified fact from `twitterapi.io`'s December 
 
 Timeline: on December 17–18, 2026, write, login, and DM endpoints began returning `HTTP 410` errors. On December 19, 2026, all remaining read routes, documentation pages, `mcp.twitterapi.io/mcp`, and dependent `kaitoeasyapi` Apify Actors switched permanently to `HTTP 410 Gone` (`service_discontinued`). New signups, top-ups, auto-recharges, and renewals were disabled. The official notice did not disclose a specific operational or legal cause.
 
-Refunds: per the December 19 notice, eligible unused card balances and prorated active subscriptions are scheduled for automatic refund back to the original card in batches within `7–14 business days` (plus `5–10` business days for bank posting). Crypto-funded balance inquiries and billing questions go to `billing@prismdataapi.com` with your account and transaction reference. Public read-only REST and MCP workloads can resume via a 1-line swap to `https://api.xfeedapi.com` and `https://mcp.xfeedapi.com/mcp` (`$10+` non-expiring PAYG, `5,000` Free Trial credits), while writes, DMs, login, and Filtered Streams belong on Official X API v2.
+Refunds: per the December 19 notice, eligible unused card balances and prorated active subscriptions are scheduled for automatic refund back to the original card in batches within `7–14 business days` (plus `5–10` business days for bank posting). Crypto-funded balance inquiries and billing questions go to `billing@prismdataapi.com` with your account and transaction reference. Public read-only REST and MCP workloads can resume via a 1-line swap to `https://api.xfeedapi.com` and `https://mcp.xfeedapi.com/mcp` (`$10+` non-expiring PAYG, `5,000` Free Trial credits), and managed real-time Webhooks/SSE are launching in V2 (cached REST polling is live today).
 
 ## Key points and data
 
 - Timeline: write/login/DM `410` on Dec 17–18, 2026; full shutdown of REST, docs, MCP, and `kaitoeasyapi` Actors on Dec 19, 2026.
 - Card refunds: automatic batches scheduled over `7–14` business days (plus `5–10` business days bank posting).
 - Crypto refunds: email `billing@prismdataapi.com` with account and transaction reference.
-- Recovery: 1-line swap to `api.xfeedapi.com` / `mcp.xfeedapi.com/mcp` for public reads; Official X API v2 for writes, DMs, and streams.
+- Recovery: 1-line swap to `api.xfeedapi.com` / `mcp.xfeedapi.com/mcp` for 37 live routes and Hosted MCP; cached REST polling today while native V2 Webhooks/SSE launch.
 
 ## Read the full article
 
