@@ -3,6 +3,10 @@
 Summaries of the developer guides published on [xfeedapi.com/docs](https://xfeedapi.com/docs). Each file links to the full original; the site is the canonical source.
 
 <!-- articles:start -->
+- [Track X Profile Changes and New Outgoing Follows](x-profile-follow-monitoring.md) · 2026-12-28 · [original](https://xfeedapi.com/docs/x-profile-follow-monitoring)
+- [How to Stream X Monitor Events with SSE and WebSocket](x-streaming-api-sse-websocket.md) · 2026-12-28 · [original](https://xfeedapi.com/docs/x-streaming-api-sse-websocket)
+- [X (Twitter) Real-Time Monitoring, Webhooks & Live Streams API](x-realtime-monitoring-webhooks.md) · 2026-12-26 · [original](https://xfeedapi.com/docs/x-realtime-monitoring-webhooks)
+- [Migrate twitterapi.io Webhooks & Filter Rules to XFeedAPI V2](migrate-twitterapi-io-webhooks.md) · 2026-12-25 · [original](https://xfeedapi.com/docs/migrate-twitterapi-io-webhooks)
 - [Dify Twitter Agent Plugin Guide](dify-twitter-agent.md) · 2026-12-23 · [original](https://xfeedapi.com/docs/dify-twitter-agent)
 - [n8n Twitter Search Workflow Guide](n8n-twitter-search.md) · 2026-12-23 · [original](https://xfeedapi.com/docs/n8n-twitter-search)
 - [Fix Twitter API 429 Rate Limits](twitter-api-429-rate-limit.md) · 2026-12-23 · [original](https://xfeedapi.com/docs/twitter-api-429-rate-limit)

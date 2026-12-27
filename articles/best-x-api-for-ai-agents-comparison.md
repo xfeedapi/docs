@@ -14,7 +14,7 @@ The guide maps each bot platform to its optimal connection path—Hosted Streama
 
 - Worked monthly model (`100K` tweets + `20K` batch profiles, `25%` cache hits): `$11.03` blended on XFeedAPI (`$12.60` uncached) vs. `$15.20+` archived on `twitterapi.io` (discontinued Dec 19, 2026), `$24.00` on SocialData, `$48+` on Apify scrapers, and `$700` on Official X API v2.
 - XFeedAPI unit rates: `$0.120/1K` standard tweets, `$0.100/1K` batch tweets, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers (`50%` off on `X-Cache: HIT`).
-- Protocol coverage: synchronous REST (`<1s` typical), Hosted Streamable HTTP MCP (`9` tools: free `get_account` + `8` X tools, `10`-call batch), OpenAPI 3.1, `llms.txt`, and `x402` Base USDC.
+- Protocol coverage: synchronous REST (`<1s` typical), live V2 Real-Time Monitors & Streams (`stream.xfeedapi.com` SSE/WebSocket/Webhooks at `$0` delivery), Hosted Streamable HTTP MCP v2 (`22` active tools: 1 free `get_account` + 8 public X reads + 13 V2 monitor/destination/event/delivery tools; `10`-call batch), OpenAPI 3.1, `llms.txt`, and `x402` Base USDC.
 - Empty & rate-limit behavior: `$0` errors, Fair Empty `$0`, and standard `429 Retry-After` headers.
 
 ## Read the full article

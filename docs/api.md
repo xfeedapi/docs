@@ -1,6 +1,6 @@
 # XFeedAPI REST API: usage examples
 
-Full reference: <https://xfeedapi.com/docs> · OpenAPI 3.1: <https://xfeedapi.com/openapi.json> · Full LLM spec: <https://xfeedapi.com/llms-full.txt> · Base URL: `https://api.xfeedapi.com`
+Full reference: <https://xfeedapi.com/docs> · OpenAPI 3.1: <https://xfeedapi.com/openapi.json> · Full LLM spec: <https://xfeedapi.com/llms-full.txt> · REST Base URL: `https://api.xfeedapi.com` · Live Stream Host: `https://stream.xfeedapi.com`
 
 ## Authentication & 1-line migration
 
@@ -15,6 +15,15 @@ Keep your key in an environment variable:
 
 ```bash
 read -r -s XFEEDAPI_API_KEY && export XFEEDAPI_API_KEY
+```
+
+## Free account & limit check (`0 credits`)
+
+Verify an API key, inspect remaining credits, and check active QPS/Search RPM limits without spending credits:
+
+```bash
+curl -sS "https://api.xfeedapi.com/v1/account" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```
 
 ## Response headers
@@ -90,6 +99,53 @@ curl -sS "https://api.xfeedapi.com/twitter/user/followers?userName=elonmusk&page
 curl -sS "https://api.xfeedapi.com/twitter/trends?tab=news" \
   -H "X-API-Key: $XFEEDAPI_API_KEY"
 ```
+
+## V2 Real-Time Monitors & Control Plane (`api.xfeedapi.com`)
+
+V2 monitors share your unified non-expiring PAYG credit wallet (`$10+` Starter 5 streams, `$25+` Builder+ 20 streams, default `$2.00` V1 reserve adjustable to `$0`, max 5 destinations/monitor, `$0` delivery). Live sellable tiers: `eco` (`200 cr/hr`, `$1.44/30d`, 60s), `standard` (`400 cr/hr`, `$2.88/30d`, 15s), `profile_watch` (`150 cr/hr`, `$1.08/30d`, 5m, 9-field diff), and `follow_30m` (`300 cr/hr`, `$2.16/30d`, 30m, `follow.added` page-1 coverage).
+
+```bash
+# 1. Zero-write cost preview (0 credits)
+curl -sS -X POST "https://api.xfeedapi.com/v2/monitors?dryRun=true" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"monitor_type":"author","target_key":"44196397","tier":"eco"}'
+
+# 2. Create monitor with Idempotency-Key
+curl -sS -X POST "https://api.xfeedapi.com/v2/monitors" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY" \
+  -H "Idempotency-Key: mon-44196397-eco" \
+  -H "Content-Type: application/json" \
+  -d '{"monitor_type":"author","target_key":"44196397","tier":"eco"}'
+
+# 3. Create & test a signed webhook or chat destination (0 credits)
+curl -sS -X POST "https://api.xfeedapi.com/v2/destinations" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alerts Hook","kind":"webhook","target_url":"https://example.com/webhooks/xfeedapi"}'
+```
+
+Additional V2 control-plane routes: `GET /v2/monitors`, `PATCH /v2/monitors/:monitorId`, `POST /v2/monitors/:monitorId/pause`, `POST /v2/monitors/:monitorId/resume`, `DELETE /v2/monitors/:monitorId`, `GET /v2/monitors/:monitorId/health`, `GET /v2/destinations`, `POST /v2/destinations/:destinationId/test`, `GET /v2/events`, and `GET /v2/deliveries`.
+
+- **`/oapi/*` compatibility:** `/oapi/x_user_stream/*` author monitoring is live (outbound compat webhooks authenticate with isolated read-only `whv_` verification tokens). New `/oapi/tweet_filter/add_rule` (`keyword_eco`) creation is temporarily closed while existing legacy rules remain readable, pausable, and deletable. Historical archive routes (`/v2/archive/*`) are temporarily unavailable.
+
+## Live SSE & WebSocket Streams (`stream.xfeedapi.com`)
+
+Stream committed monitor events at `$0` delivery from `https://stream.xfeedapi.com/v2/stream` (SSE) or `wss://stream.xfeedapi.com/v2/ws` (WebSocket). Master `xf_` keys are sent strictly in HTTP headers or WebSocket first-frame auth within 5 seconds (never in query URLs); browser clients mint 60-second single-use `st_...` tickets via `POST https://api.xfeedapi.com/v2/stream/tickets` with an allowed `Origin`.
+
+```bash
+# Server SSE stream with Last-Event-ID resumption
+curl -N "https://stream.xfeedapi.com/v2/stream" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY" \
+  -H "Accept: text/event-stream" \
+  -H "Last-Event-ID: 0"
+
+# Backfill missed events on resync_required (>15m or >200 matching events)
+curl -sS "https://api.xfeedapi.com/v2/events?after_seq=1200&limit=200" \
+  -H "X-API-Key: $XFEEDAPI_API_KEY"
+```
+
+Guides: [SSE & WebSocket Streaming](https://xfeedapi.com/docs/x-streaming-api-sse-websocket) · [Real-Time Monitoring & Webhooks](https://xfeedapi.com/docs/x-realtime-monitoring-webhooks) · [Profile & Follow Monitoring](https://xfeedapi.com/docs/x-profile-follow-monitoring) · [Migrate twitterapi.io Webhooks](https://xfeedapi.com/docs/migrate-twitterapi-io-webhooks)
 
 ## Accountless `x402` Base Mainnet USDC (`eip155:8453`)
 

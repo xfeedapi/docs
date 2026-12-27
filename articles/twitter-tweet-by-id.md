@@ -8,7 +8,7 @@ Hydrating a specific X (Twitter) post by ID returns full structured metadata—b
 
 Call `GET https://api.xfeedapi.com/twitter/tweet/detail?tweetId=<id>` with header `X-API-Key: xf_...` to fetch one public tweet synchronously (`20 credits` per call uncached, `$0.200/1K`). Age-aware caching tunes freshness to engagement velocity: posts under `1 hour` old cache for `30 seconds`, `1h–24h` posts cache `5 minutes`, `1d–7d` posts cache `30 minutes`, and posts older than `7 days` cache `6 hours`. Every `X-Cache: HIT` cuts credit usage by `50%` automatically without extra client parameters.
 
-Whenever hydrating `2–50` post IDs from search results, thread trees, or internal databases, switch to `GET /twitter/tweets?tweet_ids=<comma-separated-ids>`. Batch hydration bills `10 credits/tweet` (`$0.100/1K` uncached, `$0.050/1K` cached, minimum `20 cr/call`), halving per-tweet cost and eliminating serial round trips. Deleted or unavailable posts return cleanly with zero error charges (`4xx` and `5xx` responses cost `0 credits`), and both routes run on the general `4–20 QPS` pool.
+Whenever hydrating `2–50` post IDs from search results, thread trees, or internal databases, switch to `GET /twitter/tweets?tweet_ids=<comma-separated-ids>`. Batch hydration bills `10 credits/tweet` (`$0.100/1K` uncached, `$0.050/1K` cached, minimum `20 cr/call`), halving per-tweet cost and eliminating serial round trips. Deleted or unavailable posts return cleanly with zero error charges (`4xx` and `5xx` responses cost `0 credits`), and both routes run on the general `4–25 QPS` pool.
 
 ## Key points and data
 

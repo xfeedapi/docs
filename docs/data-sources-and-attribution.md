@@ -11,14 +11,15 @@ What XFeedAPI serves, how responses are normalized, and how to cite public prici
 | Threads, replies, quotes & batch tweets | `/twitter/tweet/thread_context`, `/twitter/tweet/replies`, `/twitter/tweet/quotes`, `/twitter/tweets`, `/twitter/tweet/detail` | `tweets[]`, `unavailable[]` (`entity`, `kind`: `tombstone` or `unavailable`), `quoted_tweet`, `retweeted_tweet` |
 | Relationships | `/twitter/user/followers`, `/twitter/user/followings`, `/twitter/user/verifiedFollowers` | `followers[]` / `followings[]`, `pagination_status`, `has_more`, `next_cursor` |
 | Lists, Communities, Trends & Spaces | `/twitter/list/*`, `/twitter/community/*`, `/twitter/trends`, `/twitter/spaces/detail` | Normalized JSON envelopes with `status`, `msg`, and cursor fields where paginated |
+| V2 Real-Time Monitor Events & Built-In Signals | `POST /v2/monitors`, `GET /v2/events`, `stream.xfeedapi.com/v2/stream`, `wss://stream.xfeedapi.com/v2/ws` | Commit-ordered `stream_seq` envelopes (`tweet.created`, opt-in `tweet.edited`, 9-field `profile.updated` diff, page-1 `follow.added`) with `$0` auto-extracted Solana Base58 & EVM `0x` addresses, `$CASHTAG`s, and DEX/Polymarket/GitHub/arXiv links |
 
-All 37 route keys accept both `/twitter/*` (drop-in compatible) and `/v1/*` paths, normalize snake_case/camelCase parameter aliases (`userName`/`username`/`screen_name`, `pageSize`/`count`, `sinceTime`/`since_time`), and wrap pagination cursors in HMAC-signed `xfc2.` tokens.
+All 37 V1 route keys accept both `/twitter/*` (drop-in compatible) and `/v1/*` paths, normalize snake_case/camelCase parameter aliases (`userName`/`username`/`screen_name`, `pageSize`/`count`, `sinceTime`/`since_time`), and wrap pagination cursors in HMAC-signed `xfc2.` tokens. Account metadata is available free at `GET /v1/account`.
 
 ## Benchmark sources cited on xfeedapi.com
 
 Verified pricing snapshots published in [llms.txt](https://xfeedapi.com/llms.txt) and comparison pages cite:
 
-- **twitterapi.io**: <https://twitterapi.io/pricing> (`$0.150/1K` tweets, `$0.180/1K` single profiles, `$0.010/1K` followers, `$0.00015/call` empty 200; archived pre-shutdown, permanently discontinued 2026-12-19).
+- **`twitterapi.io`**: `twitterapi.io/pricing` (`$0.150/1K` tweets, `$0.180/1K` single profiles, `$0.010/1K` followers, `$0.00015/call` empty 200; archived pre-shutdown, permanently discontinued 2026-12-19 — see [shutdown & refund reference](https://xfeedapi.com/docs/twitterapi-io-shutdown)).
 - **X Official API v2**: <https://docs.x.com/x-api/getting-started/pricing> (`$5.000/1K` posts, `$10.000/1K` users, `$200/mo` Basic tier, `3M/mo` cap).
 - **Apify X Scrapers**: public Apify Store X scraper listings (`$0.10–$0.40/1K` tweets plus compute units, async actor runs).
 

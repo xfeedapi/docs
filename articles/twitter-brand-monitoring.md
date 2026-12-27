@@ -14,7 +14,7 @@ At one poll every 5 minutes (`12/hour`), a single monitor consumes just `0.2 RPM
 
 - Query pattern: `("BrandName" OR @brandhandle) -is:retweet` with `queryType=Latest` and `sinceTime` minus a `120s` buffer.
 - Deduplicate locally by `tweet.id` and keep `fresh` unset for `50%` `X-Cache: HIT` savings (`$0.125/1K` search).
-- Polling every 5 minutes uses `0.2 RPM`, fitting easily inside Starter (`6 RPM`) through Volume (`45 RPM`) search tiers.
+- Polling every 5 minutes uses `0.2 RPM`, fitting easily inside Starter (`6 RPM`) through Volume (`60 RPM`) search tiers.
 - Fair Empty `$0` covers up to `20` empty searches/day on paid packs; errors cost `0 credits`.
 
 ## Read the full article
