@@ -42,7 +42,7 @@ Empty `HTTP 200` responses are capped at a `15s` cache TTL. Pass `fresh=true` (o
 ## V2 Real-Time Monitors, Tariffs & Bounded Stream Replay
 
 - **Unified PAYG wallet & eligibility**: V2 monitors draw from the same non-expiring credit balance (`$1 = 100,000 cr`). Paid V2 requires `$10+` cumulative purchases (`$10+` Starter allows `5` concurrent streams; `$25+` Builder+ unlocks `20` concurrent streams), with a default `$2.00` V1 balance reserve (adjustable to `$0`) and up to `5` push destinations per monitor.
-- **Sellable V4 hourly/30-day tariffs (`$0` delivery across all channels)**:
+- **Active V2 real-time monitor hourly/30-day rates (`$0` delivery across all channels)**:
   - **Author Eco (`eco`, 60s)**: `200 cr/hr` (`$1.44/30d`) — `tweet.created` default, opt-in `tweet.edited`, `$0` Solana/EVM/cashtag/link extraction.
   - **Author Standard (`standard`, 15s)**: `400 cr/hr` (`$2.88/30d`) — 15s author monitoring + `$0` built-in signals.
   - **Profile Watch (`profile_watch`, 5m)**: `150 cr/hr` (`$1.08/30d`) — 9-field `profile.updated` diff.
@@ -57,6 +57,6 @@ Unauthenticated `GET` calls to `/twitter/*` or `/v1/*` return `HTTP 402` with a 
 
 ## Benchmark methodology
 
-Pricing comparisons against `twitterapi.io`, X Official API v2, SocialData, and Apify X Scrapers use verified public pricing pages (`2026-12-07` and `2026-12-14` snapshots) and measure per-1K effective rates, empty `200` charges, `429` `Retry-After` header presence, cache discounts, and protocol support (REST, Streamable HTTP MCP, `x402`).
+Pricing comparisons against `twitterapi.io`, X Official API v2, SocialData, and Apify X Scrapers use verified public pricing pages (`2026-12-07` and `2026-12-14` snapshots) modeled per workload (`20`-tweet timeline pages, `50`-ID batch tweet lookups, and `720h/30d` continuous monitoring), measuring per-1K effective rates, empty `200` charges, `429` `Retry-After` header presence, cache discounts, and protocol support (REST, Streamable HTTP MCP, `x402`).
 
-Last reviewed on xfeedapi.com: 2026-12-28
+Last reviewed on xfeedapi.com: 2026-12-29

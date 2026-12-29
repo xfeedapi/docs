@@ -102,7 +102,7 @@ curl -sS "https://api.xfeedapi.com/twitter/trends?tab=news" \
 
 ## V2 Real-Time Monitors & Control Plane (`api.xfeedapi.com`)
 
-V2 monitors share your unified non-expiring PAYG credit wallet (`$10+` Starter 5 streams, `$25+` Builder+ 20 streams, default `$2.00` V1 reserve adjustable to `$0`, max 5 destinations/monitor, `$0` delivery). Live sellable tiers: `eco` (`200 cr/hr`, `$1.44/30d`, 60s), `standard` (`400 cr/hr`, `$2.88/30d`, 15s), `profile_watch` (`150 cr/hr`, `$1.08/30d`, 5m, 9-field diff), and `follow_30m` (`300 cr/hr`, `$2.16/30d`, 30m, `follow.added` page-1 coverage).
+V2 monitors share your unified non-expiring PAYG credit wallet (`$10+` Starter 5 streams, `$25+` Builder+ 20 streams, default `$2.00` V1 reserve adjustable to `$0`, max 5 destinations/monitor, `$0` delivery). Active V2 real-time monitor tiers: `eco` (`200 cr/hr`, `$1.44/30d`, 60s), `standard` (`400 cr/hr`, `$2.88/30d`, 15s), `profile_watch` (`150 cr/hr`, `$1.08/30d`, 5m, 9-field diff), and `follow_30m` (`300 cr/hr`, `$2.16/30d`, 30m, `follow.added` page-1 coverage).
 
 ```bash
 # 1. Zero-write cost preview (0 credits)
@@ -125,7 +125,7 @@ curl -sS -X POST "https://api.xfeedapi.com/v2/destinations" \
   -d '{"name":"Alerts Hook","kind":"webhook","target_url":"https://example.com/webhooks/xfeedapi"}'
 ```
 
-Additional V2 control-plane routes: `GET /v2/monitors`, `PATCH /v2/monitors/:monitorId`, `POST /v2/monitors/:monitorId/pause`, `POST /v2/monitors/:monitorId/resume`, `DELETE /v2/monitors/:monitorId`, `GET /v2/monitors/:monitorId/health`, `GET /v2/destinations`, `POST /v2/destinations/:destinationId/test`, `GET /v2/events`, and `GET /v2/deliveries`.
+Additional V2 control-plane routes: `GET /v2/monitors`, `PATCH /v2/monitors/:monitorId`, `POST /v2/monitors/:monitorId/pause`, `POST /v2/monitors/:monitorId/resume`, `DELETE /v2/monitors/:monitorId`, `GET /v2/monitors/:monitorId/health` (returns `recentEvents24h`, `droppedStale24h`, `pendingSettlementCount`, and `channels` watermarks), `GET /v2/destinations` (exposes `keyVersion`), `POST /v2/destinations/:destinationId/test`, `GET /v2/events`, and `GET /v2/deliveries` (`status` filter: `pending`, `retry_scheduled`, `in_flight`, `delivered`, `aborted`, `dlq`).
 
 - **`/oapi/*` compatibility:** `/oapi/x_user_stream/*` author monitoring is live (outbound compat webhooks authenticate with isolated read-only `whv_` verification tokens). New `/oapi/tweet_filter/add_rule` (`keyword_eco`) creation is temporarily closed while existing legacy rules remain readable, pausable, and deletable. Historical archive routes (`/v2/archive/*`) are temporarily unavailable.
 
@@ -162,5 +162,5 @@ curl -sS "https://api.xfeedapi.com/twitter/user/info?userName=elonmusk" \
 
 ## Error codes & retired async endpoint
 
-- `400 invalid_params`, `401 unauthorized`, `402` insufficient credits / `x402` challenge, `403` access restricted, `429 rate_limit_exceeded` (with `Retry-After`), `503 service_unavailable` — all bill `0` credits.
+- `400 invalid_params`, `401 unauthorized`, `402` insufficient credits / `x402` challenge, `403` access restricted, `410 tombstoned` (single-entity `tweet/detail`, `user/info`, `user/info_by_id`; `X-Robots-Tag: noindex`), `429 rate_limit_exceeded` (with `Retry-After`), `503 service_unavailable` — all bill `0` credits.
 - `GET /v1/tasks/:taskId` is retired and returns `HTTP 410 Gone` (`code: "gone"`, `0` credits). All gateway routes execute synchronously.

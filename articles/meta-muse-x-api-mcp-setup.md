@@ -4,7 +4,7 @@ Originally published at <https://xfeedapi.com/docs/meta-muse-x-api-mcp-setup> on
 
 ## Summary
 
-Personal AI agents running inside Meta Muse need live X timelines, reply trees, and creator profiles without fragile browser automation or `$200/mo` official API subscriptions. This guide details three ways to wire Meta Muse to XFeedAPI: Custom Connector via Hosted Streamable HTTP MCP, Custom Connector via OpenAPI 3.1 schema import, and Secure VM Python or `curl` scripts using either an `xf_` key or accountless `x402` Base Mainnet USDC.
+Personal AI agents running inside Meta Muse need live X timelines, reply trees, and creator profiles without fragile browser automation or `$5.00/1K` official Pay-Per-Use API rates. This guide details three ways to wire Meta Muse to XFeedAPI: Custom Connector via Hosted Streamable HTTP MCP, Custom Connector via OpenAPI 3.1 schema import, and Secure VM Python or `curl` scripts using either an `xf_` key or accountless `x402` Base Mainnet USDC.
 
 For conversational lookups and real-time monitor management, attach `https://mcp.xfeedapi.com/mcp` as a Streamable HTTP connector (`X-API-Key` or `Bearer xf_...`, `MCP-Protocol-Version: 2025-03-26`) to expose **22 active MCP v2 tools** (1 free `get_account` + 8 billable public X read tools + 13 V2 monitor/destination/event/delivery tools; 3 archive tools temporarily unavailable) with zero local proxy setup. When a Secure VM workflow also needs full ancestor threads (`/twitter/tweet/thread_context`), quote posts (`/twitter/tweet/quotes`), or `100`-user batch profiles (`/twitter/user/batch_info_by_ids`), import `https://xfeedapi.com/openapi.json` or call `https://api.xfeedapi.com` directly across all `37` synchronous routes.
 

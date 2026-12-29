@@ -46,12 +46,12 @@ Hosted MCP v2 manages monitors and reads paginated `list_monitor_events`; live p
 | `pause_monitor` | `POST /v2/monitors/:monitorId/pause` | `0 cr` stop future hourly billing while keeping config & cursor 30d |
 | `resume_monitor` | `POST /v2/monitors/:monitorId/resume` | Resume a paused monitor (reuses active hour or bills anchored hour) |
 | `delete_monitor` | `DELETE /v2/monitors/:monitorId` | `0 cr` permanently soft-delete monitor |
-| `get_monitor_health` | `GET /v2/monitors/:monitorId/health` | `0 cr` inspect polling watermarks, errors, and 24h event totals |
+| `get_monitor_health` | `GET /v2/monitors/:monitorId/health` | `0 cr` inspect `channels` watermarks, `recentEvents24h`, `droppedStale24h`, and errors |
 | `list_destinations` | `GET /v2/destinations` | `0 cr` list webhook, chat, and managed sink destinations |
 | `create_destination` | `POST /v2/destinations` | `0 cr` create webhook/Discord/Slack/Telegram/Feishu/WeCom/sink destination |
 | `test_destination` | `POST /v2/destinations/:destinationId/test` | `0 cr` dispatch signed synthetic test event |
 | `list_monitor_events` | `GET /v2/events` | `0 cr` read commit-ordered monitor events with `after_seq` pagination |
-| `list_deliveries` | `GET /v2/deliveries` | `0 cr` inspect outbox delivery HTTP statuses and retry state |
+| `list_deliveries` | `GET /v2/deliveries` | `0 cr` inspect outbox delivery HTTP statuses, retry state, and `status` filter (`pending`, `retry_scheduled`, `in_flight`, `delivered`, `aborted`, `dlq`) |
 
 ### Historical archive tools (3 definitions — temporarily unavailable)
 

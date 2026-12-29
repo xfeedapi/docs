@@ -20,7 +20,7 @@ All 37 V1 route keys accept both `/twitter/*` (drop-in compatible) and `/v1/*` p
 Verified pricing snapshots published in [llms.txt](https://xfeedapi.com/llms.txt) and comparison pages cite:
 
 - **`twitterapi.io`**: `twitterapi.io/pricing` (`$0.150/1K` tweets, `$0.180/1K` single profiles, `$0.010/1K` followers, `$0.00015/call` empty 200; archived pre-shutdown, permanently discontinued 2026-12-19 — see [shutdown & refund reference](https://xfeedapi.com/docs/twitterapi-io-shutdown)).
-- **X Official API v2**: <https://docs.x.com/x-api/getting-started/pricing> (`$5.000/1K` posts, `$10.000/1K` users, `$200/mo` Basic tier, `3M/mo` cap).
+- **X Official API v2**: <https://docs.x.com/x-api/getting-started/pricing> (`$5.000/1K` posts, `$10.000/1K` users, Pay-Per-Use, `3M/mo` cap).
 - **Apify X Scrapers**: public Apify Store X scraper listings (`$0.10–$0.40/1K` tweets plus compute units, async actor runs).
 
 ## Citing XFeedAPI
